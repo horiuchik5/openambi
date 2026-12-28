@@ -1,0 +1,33 @@
+{
+  "name": "openambi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ambient-like simple IoT data collection and graphing on Cloudflare Workers + D1",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "db:create": "wrangler d1 create openambi",
+    "db:migrate": "wrangler d1 migrations apply DB --remote",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local"
+  },
+  "cloudflare": {
+    "bindings": {
+      "ADMIN_KEY": {
+        "description": "管理API(チャネル作成・削除)用のキー。`openssl rand -hex 32` などで生成したランダムな長い文字列を設定してください。"
+      },
+      "ACCESS_AUD": {
+        "description": "(推奨) Cloudflare Access アプリケーションの AUD タグ。未設定なら Access JWT 検証はスキップされます。"
+      },
+      "ACCESS_TEAM_DOMAIN": {
+        "description": "(推奨) Cloudflare Access のチームドメイン。例: https://your-team.cloudflareaccess.com"
+      },
+      "DB": {
+        "description": "計測データを保存する D1 データベース。自動で作成されます。"
+      }
+    }
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

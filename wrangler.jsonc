@@ -1,0 +1,31 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "openambi",
+	"main": "src/index.js",
+	"compatibility_date": "2026-07-01",
+
+	// 古いデータの自動削除(毎日 03:17 UTC)
+	"triggers": {
+		"crons": ["17 3 * * *"]
+	},
+
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "openambi",
+			// 手動デプロイ時は `bun run db:create` の出力の database_id に置き換えてください
+			// (Deploy to Cloudflare ボタン経由では自動でプロビジョニングされます)
+			"database_id": "7b0f5930-ea69-4a35-ad4e-8081675e4d2f",
+			"migrations_dir": "migrations"
+		}
+	],
+
+	"vars": {
+		// データ保存期間(日)。これより古いデータは cron で削除されます
+		"RETENTION_DAYS": "30"
+	},
+
+	"observability": {
+		"enabled": true
+	}
+}

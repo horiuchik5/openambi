@@ -1,0 +1,4 @@
+ADMIN_KEY=please-generate-a-long-random-string
+# 本番で Cloudflare Access を使う場合のみ設定(ローカルでは不要)
+# ACCESS_TEAM_DOMAIN=https://your-team.cloudflareaccess.com
+# ACCESS_AUD=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
